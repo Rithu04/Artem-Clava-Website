@@ -272,3 +272,20 @@ This repository contains the static Artem Clava website, FastAPI backend, Docker
 
 **Artem Clava — Art Meets Architecture**
 *Creative spaces shaped by art, imagination and thoughtful design.*
+
+## Optional Flask backend
+
+An alternative Flask implementation is also included in `backend-flask/`. It is maintained separately from the primary FastAPI backend in `backend/`; the existing `docker-compose.yml` continues to run FastAPI by default.
+
+The Flask implementation includes customer registration and login, cookie-based sessions, customer enquiry history, enquiry submission, admin enquiry management, API-key-protected legacy routes, SQLite storage, validation and rate limiting.
+
+See [backend-flask/README.md](backend-flask/README.md) for local setup, test commands, Docker instructions and security configuration.
+
+To run its test suite from the repository root on Windows:
+
+```powershell
+cd backend-flask
+python -m unittest discover -s tests -v
+```
+
+Do not commit the Flask `.env`, SQLite database, virtual environment or Python cache files. The repository ignore rules exclude these local artifacts. The Flask API is not connected to the default frontend Compose configuration; test API URLs, CORS and session-cookie behavior before switching the frontend from FastAPI.
